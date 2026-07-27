@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #18211d;
+  --muted: #66716b;
+  --paper: #f5f3ed;
+  --card: #fffef9;
+  --line: #dcded6;
+  --accent: #176b4a;
+  --accent-dark: #0e5037;
+  --warm: #e6a23c;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--paper); }
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 0%, rgba(230,162,60,.12), transparent 30rem),
+    var(--paper);
+  font-family: Arial, Helvetica, sans-serif;
+}
+button, input, select { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+.shell { width: min(100% - 32px, 1080px); margin-inline: auto; }
+.card {
+  border: 1px solid var(--line);
+  background: rgba(255,254,249,.94);
+  border-radius: 20px;
+  box-shadow: 0 14px 40px rgba(36,46,40,.06);
+}
+.button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 12px;
+  padding: 10px 16px;
+  background: var(--accent);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+}
+.button:hover { background: var(--accent-dark); }
+.button.secondary { color: var(--ink); background: #e9ece6; }
+.button.danger { background: #a23d35; }
+.button:disabled { cursor: not-allowed; opacity: .55; }
+.input {
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid #cbd0c9;
+  border-radius: 12px;
+  background: white;
+  padding: 10px 12px;
+  color: var(--ink);
+}
+.label { display: grid; gap: 7px; color: #38443d; font-size: 14px; font-weight: 700; }
+.muted { color: var(--muted); }
+.eyebrow {
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-weight: 800;
+  font-size: 12px;
+}
+.stack { display: grid; gap: 16px; }
+.row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.error { color: #8d2e28; background: #fbe9e7; border-radius: 10px; padding: 10px 12px; }
+.success { color: #15573d; background: #e6f4ed; border-radius: 10px; padding: 10px 12px; }
+@media (max-width: 600px) {
+  .shell { width: min(100% - 20px, 1080px); }
+  .card { border-radius: 16px; }
+}
+
